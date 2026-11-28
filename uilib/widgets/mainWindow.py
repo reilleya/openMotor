@@ -7,6 +7,7 @@ from PyQt6.QtCore import Qt
 import motorlib
 import uilib.widgets.aboutDialog
 from uilib.views.MainWindow_ui import Ui_MainWindow
+from ..i18n import tr, grain_name, translate_details
 
 class Window(QMainWindow):
     def __init__(self, app):
@@ -76,7 +77,9 @@ class Window(QMainWindow):
         self.ui.motorEditor.closed.connect(self.checkGrainSelection)
 
     def setupGrainAddition(self):
-        self.ui.comboBoxGrainGeometry.addItems(motorlib.grains.grainTypes.keys())
+        # 显示中文、数据保持英文：grainTypes 的键会写进 .ric 存档
+        for geomName in motorlib.grains.grainTypes.keys():
+            self.ui.comboBoxGrainGeometry.addItem(grain_name(geomName), geomName)
         self.ui.pushButtonAddGrain.pressed.connect(self.addGrain)
 
     def setupMenu(self):
@@ -188,13 +191,13 @@ class Window(QMainWindow):
         self.ui.tableWidgetGrainList.setRowCount(len(cm.grains) + 2)
         lengthUnit = self.app.preferencesManager.preferences.units.getProperty('m')
         for gid, grain in enumerate(cm.grains):
-            self.ui.tableWidgetGrainList.setItem(gid, 0, QTableWidgetItem(grain.geomName))
-            self.ui.tableWidgetGrainList.setItem(gid, 1, QTableWidgetItem(grain.getDetailsString(lengthUnit)))
+            self.ui.tableWidgetGrainList.setItem(gid, 0, QTableWidgetItem(grain_name(grain.geomName)))
+            self.ui.tableWidgetGrainList.setItem(gid, 1, QTableWidgetItem(translate_details(grain.getDetailsString(lengthUnit))))
 
-        self.ui.tableWidgetGrainList.setItem(len(cm.grains), 0, QTableWidgetItem('Nozzle'))
-        self.ui.tableWidgetGrainList.setItem(len(cm.grains), 1, QTableWidgetItem(cm.nozzle.getDetailsString(lengthUnit)))
+        self.ui.tableWidgetGrainList.setItem(len(cm.grains), 0, QTableWidgetItem(tr('Nozzle')))
+        self.ui.tableWidgetGrainList.setItem(len(cm.grains), 1, QTableWidgetItem(translate_details(cm.nozzle.getDetailsString(lengthUnit))))
 
-        self.ui.tableWidgetGrainList.setItem(len(cm.grains) + 1, 0, QTableWidgetItem('Config'))
+        self.ui.tableWidgetGrainList.setItem(len(cm.grains) + 1, 0, QTableWidgetItem(tr('Config')))
         self.ui.tableWidgetGrainList.setItem(len(cm.grains) + 1, 1, QTableWidgetItem('-'))
 
     def toggleGrainEditButtons(self, state, grainTable=True):
@@ -278,7 +281,7 @@ class Window(QMainWindow):
 
     def addGrain(self):
         cm = self.app.fileManager.getCurrentMotor()
-        newGrain = motorlib.grains.grainTypes[self.ui.comboBoxGrainGeometry.currentText()]()
+        newGrain = motorlib.grains.grainTypes[self.ui.comboBoxGrainGeometry.currentData()]()
         if len(cm.grains) != 0:
             newGrain.setProperty('diameter', cm.grains[-1].getProperty('diameter'))
         cm.grains.append(newGrain)

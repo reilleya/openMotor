@@ -3,6 +3,7 @@ from PyQt6.QtWidgets import QDialog, QTableWidgetItem, QHeaderView, QApplication
 from motorlib.simResult import alertLevelNames, alertTypeNames
 
 from ..views.SimulationAlertsDialog_ui import Ui_SimAlertsDialog
+from ..i18n import tr, alert_level, alert_type
 
 class SimulationAlertsDialog(QDialog):
     def __init__(self):
@@ -27,8 +28,8 @@ class SimulationAlertsDialog(QDialog):
 
         self.ui.tableWidgetAlerts.setRowCount(len(simRes.alerts))
         for row, alert in enumerate(simRes.alerts):
-            self.ui.tableWidgetAlerts.setItem(row, 0, QTableWidgetItem(alertLevelNames[alert.level]))
-            self.ui.tableWidgetAlerts.setItem(row, 1, QTableWidgetItem(alertTypeNames[alert.type]))
-            self.ui.tableWidgetAlerts.setItem(row, 2, QTableWidgetItem(alert.location))
-            self.ui.tableWidgetAlerts.setItem(row, 3, QTableWidgetItem(alert.description))
+            self.ui.tableWidgetAlerts.setItem(row, 0, QTableWidgetItem(alert_level(alertLevelNames[alert.level])))
+            self.ui.tableWidgetAlerts.setItem(row, 1, QTableWidgetItem(alert_type(alertTypeNames[alert.type])))
+            self.ui.tableWidgetAlerts.setItem(row, 2, QTableWidgetItem(tr(alert.location)))
+            self.ui.tableWidgetAlerts.setItem(row, 3, QTableWidgetItem(tr(alert.description)))
         self.show()

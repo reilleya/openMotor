@@ -19,6 +19,15 @@ class App(QApplication):
     def __init__(self, args):
         super().__init__(args)
 
+        # 中文化 Qt 自带的按钮与对话框（OK/Cancel/Yes/No、文件选择器等）
+        from uilib.i18n import is_chinese
+        if is_chinese:
+            from PyQt6.QtCore import QTranslator, QLibraryInfo, QLocale
+            self.qtTranslator = QTranslator()
+            if self.qtTranslator.load(QLocale('zh_CN'), 'qtbase', '_',
+                                      QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+                self.installTranslator(self.qtTranslator)
+
         self.icon = QIcon(os.path.join(os.path.dirname(sys.argv[0]), 'resources/oMIconCyclesSmall.png'))
 
         self.headless = '-h' in args
@@ -28,6 +37,12 @@ class App(QApplication):
             plt.style.use('dark_background')
             mpl.rcParams['axes.facecolor'] = '1e1e1e'
             mpl.rcParams['figure.facecolor'] = '1e1e1e'
+
+        # 中文字体：图表图例 / 坐标轴含中文时必须有 CJK 字体，否则显示为方框。
+        # 必须放在 plt.style.use() 之后，因为样式切换会重置 rcParams。
+        mpl.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC',
+                                           'Source Han Sans SC', 'DejaVu Sans']
+        mpl.rcParams['axes.unicode_minus'] = False
 
         self.preferencesManager = uilib.preferencesManager.PreferencesManager()
 
@@ -122,7 +137,7 @@ class App(QApplication):
             msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             return msg.exec() == QMessageBox.StandardButton.Yes
 
-    def outputException(self, exception, text, title='openMotor - Error'):
+    def outputException(self, exception, text, title='openMotor - 错误'):
         if self.headless:
             print(text + " " + str(exception))
         else:

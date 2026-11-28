@@ -23,7 +23,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Export .eng file</string>
+   <string>导出 .eng 文件</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -39,7 +39,7 @@
       </sizepolicy>
      </property>
      <property name="text">
-      <string>Simulation must have been run to export a RASP .eng file.</string>
+      <string>必须先运行仿真才能导出 RASP .eng 文件。</string>
      </property>
     </widget>
    </item>

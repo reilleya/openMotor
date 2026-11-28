@@ -26,7 +26,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Simulating</string>
+   <string>正在仿真</string>
   </property>
   <property name="modal">
    <bool>true</bool>
@@ -39,7 +39,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Running simulation...</string>
+      <string>正在运行仿真……</string>
      </property>
     </widget>
    </item>

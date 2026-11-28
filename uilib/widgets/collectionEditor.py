@@ -4,6 +4,7 @@ from PyQt6.QtWidgets import QSpacerItem, QSizePolicy
 from PyQt6.QtCore import pyqtSignal
 
 from .propertyEditor import PropertyEditor
+from ..i18n import tr, is_chinese
 
 
 class CollectionEditor(QWidget):
@@ -38,11 +39,11 @@ class CollectionEditor(QWidget):
         self.buttons = QHBoxLayout()
         self.layout().addLayout(self.buttons)
 
-        self.applyButton = QPushButton('Apply')
+        self.applyButton = QPushButton(tr('Apply'))
         self.applyButton.pressed.connect(self.apply)
         self.applyButton.hide()
 
-        self.cancelButton = QPushButton('Cancel')
+        self.cancelButton = QPushButton(tr('Cancel'))
         self.cancelButton.pressed.connect(self.close)
         self.cancelButton.hide()
 
@@ -70,7 +71,7 @@ class CollectionEditor(QWidget):
         for prop in obj.props:
             self.propertyEditors[prop] = PropertyEditor(self, obj.props[prop], self.preferences)
             self.propertyEditors[prop].valueChanged.connect(self.propertyUpdate)
-            label = QLabel('{}:'.format(obj.props[prop].dispName))
+            label = QLabel(tr(obj.props[prop].dispName) + ('：' if is_chinese else ':'))
             label.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
             self.form.addRow(label, self.propertyEditors[prop])
         if self.buttons:

@@ -8,6 +8,7 @@ from motorlib.constants import standardGravity
 from .grainImageWidget import GrainImageWidget
 
 from ..views.ResultsWidget_ui import Ui_ResultsWidget
+from ..i18n import tr, alert_level, alert_type
 
 class ResultsWidget(QWidget):
     # These channels are extracted from the simResult and put into the grain table in this order that should match
@@ -24,9 +25,9 @@ class ResultsWidget(QWidget):
 
         excludes = ['kn', 'pressure', 'force', 'mass', 'massFlow', 'massFlux', 'exitPressure', 'dThroat', 'volumeLoading', 'machNumber']
         self.ui.channelSelectorX.setupChecks(False, default='time', exclude=excludes)
-        self.ui.channelSelectorX.setTitle('X Axis')
+        self.ui.channelSelectorX.setTitle(tr('X Axis'))
         self.ui.channelSelectorY.setupChecks(True, default=['kn', 'pressure', 'force'], exclude=['time'])
-        self.ui.channelSelectorY.setTitle('Y Axis')
+        self.ui.channelSelectorY.setTitle(tr('Y Axis'))
         self.ui.channelSelectorX.checksChanged.connect(self.xSelectionChanged)
         self.ui.channelSelectorY.checksChanged.connect(self.drawGraphs)
         self.ui.grainSelector.checksChanged.connect(self.drawGraphs)
@@ -77,17 +78,17 @@ class ResultsWidget(QWidget):
             else:
                 self.grainImages.append(None)
             for fid, field in enumerate(self.grainTableFields):
-                self.grainLabels[gid][field] = QLabel(field)
+                self.grainLabels[gid][field] = QLabel(tr(field))
                 self.ui.tableWidgetGrains.setCellWidget(1 + fid, gid, self.grainLabels[gid][field])
         self.updateGrainTab()
 
         self.ui.tableWidgetAlerts.setRowCount(0) # Clear the table
         self.ui.tableWidgetAlerts.setRowCount(len(simResult.alerts))
         for row, alert in enumerate(simResult.alerts):
-            self.ui.tableWidgetAlerts.setItem(row, 0, QTableWidgetItem(alertLevelNames[alert.level]))
-            self.ui.tableWidgetAlerts.setItem(row, 1, QTableWidgetItem(alertTypeNames[alert.type]))
-            self.ui.tableWidgetAlerts.setItem(row, 2, QTableWidgetItem(alert.location))
-            self.ui.tableWidgetAlerts.setItem(row, 3, QTableWidgetItem(alert.description))
+            self.ui.tableWidgetAlerts.setItem(row, 0, QTableWidgetItem(alert_level(alertLevelNames[alert.level])))
+            self.ui.tableWidgetAlerts.setItem(row, 1, QTableWidgetItem(alert_type(alertTypeNames[alert.type])))
+            self.ui.tableWidgetAlerts.setItem(row, 2, QTableWidgetItem(tr(alert.location)))
+            self.ui.tableWidgetAlerts.setItem(row, 3, QTableWidgetItem(tr(alert.description)))
 
     def xSelectionChanged(self):
         if self.ui.channelSelectorX.getSelectedChannels()[0] in multiValueChannels:

@@ -3,6 +3,7 @@ from PyQt6.QtGui import QAction
 
 from .converter import Importer
 from .converters import BurnSimImporter, BurnSimExporter, EngExporter, CsvExporter, ImageExporter
+from .i18n import tr
 
 class ImportExportManager(QObject):
 
@@ -39,10 +40,10 @@ class ImportExportManager(QObject):
     def createMenus(self, importMenu, exportMenu):
         for conversion in self.conversions:
             if isinstance(conversion, Importer):
-                action = QAction(conversion.name, importMenu)
+                action = QAction(tr(conversion.name), importMenu)
                 importMenu.addAction(action)
             else:
-                action = QAction(conversion.name, exportMenu)
+                action = QAction(tr(conversion.name), exportMenu)
                 exportMenu.addAction(action)
-            action.setStatusTip(conversion.description)
+            action.setStatusTip(tr(conversion.description))
             action.triggered.connect(conversion.exec)

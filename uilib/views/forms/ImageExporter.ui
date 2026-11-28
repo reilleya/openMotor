@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Export Image</string>
+   <string>导出图像</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -21,7 +21,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Simulation must have been run to export an image.</string>
+      <string>必须先运行仿真才能导出图像。</string>
      </property>
     </widget>
    </item>
@@ -34,7 +34,7 @@
       </sizepolicy>
      </property>
      <property name="title">
-      <string>X Axis</string>
+      <string>X 轴</string>
      </property>
     </widget>
    </item>
@@ -47,14 +47,14 @@
       </sizepolicy>
      </property>
      <property name="title">
-      <string>Y Axis</string>
+      <string>Y 轴</string>
      </property>
     </widget>
    </item>
    <item>
     <widget class="GrainSelector" name="grainSelector">
      <property name="title">
-      <string>Grains</string>
+      <string>药柱</string>
      </property>
     </widget>
    </item>

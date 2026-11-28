@@ -1,6 +1,8 @@
 from PyQt6.QtWidgets import QGroupBox, QCheckBox, QRadioButton, QVBoxLayout
 from PyQt6.QtCore import pyqtSignal, Qt
 
+from ..i18n import tr, trf
+
 class GrainSelector(QGroupBox):
 
     checksChanged = pyqtSignal()
@@ -10,7 +12,7 @@ class GrainSelector(QGroupBox):
 
         self.checks = []
         self.setLayout(QVBoxLayout())
-        self.setTitle("Grains")
+        self.setTitle(tr("Grains"))
 
     def resetChecks(self):
         for _ in range(0, len(self.checks)):
@@ -20,7 +22,7 @@ class GrainSelector(QGroupBox):
 
     def setupChecks(self, numGrains, multiselect):
         for gid in range(numGrains):
-            checkTitle = "Grain " + str(gid + 1)
+            checkTitle = trf("Grain {}", gid + 1)
             if multiselect:
                 check = QCheckBox(checkTitle)
                 check.setCheckState(Qt.CheckState.Checked)
