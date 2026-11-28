@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>喷管预览</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -42,12 +42,12 @@
      </property>
      <widget class="QListWidget" name="tabAlerts">
       <attribute name="title">
-       <string>Alerts</string>
+       <string>告警</string>
       </attribute>
      </widget>
      <widget class="QGraphicsView" name="tabCrossSection">
       <attribute name="title">
-       <string>Cross Section</string>
+       <string>剖面</string>
       </attribute>
      </widget>
     </widget>

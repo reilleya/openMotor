@@ -6,6 +6,7 @@ from motorlib.propellant import PropellantTab
 from motorlib.constants import gasConstant
 
 from .collectionEditor import CollectionEditor
+from ..i18n import trf
 
 class PropellantTabEditor(CollectionEditor):
 
@@ -14,7 +15,7 @@ class PropellantTabEditor(CollectionEditor):
     def __init__(self, parent):
         super().__init__(parent, False)
 
-        self.labelCStar = QLabel("Characteristic Velocity: -")
+        self.labelCStar = QLabel(trf('Characteristic Velocity: -'))
         self.labelCStar.hide()
         self.stats.addWidget(self.labelCStar)
 
@@ -33,7 +34,7 @@ class PropellantTabEditor(CollectionEditor):
 
         cStarText = '{} {}'.format(int(convert(charVel, 'm/s', dispUnit)), dispUnit)
 
-        self.labelCStar.setText('Characteristic Velocity: {}'.format(cStarText))
+        self.labelCStar.setText(trf('Characteristic Velocity: {}', cStarText))
         self.modified.emit()
 
     def cleanup(self):

@@ -6,6 +6,7 @@ from .tools import ExpansionTool
 from .tools import NeutralBatesTool
 from .tools import NozzleCoeffTool
 from .logger import logger
+from .i18n import tr
 
 class ToolManager(QObject):
 
@@ -40,10 +41,10 @@ class ToolManager(QObject):
 
     def setupMenu(self, menu):
         for toolCategory in self.tools:
-            category = menu.addMenu(toolCategory)
+            category = menu.addMenu(tr(toolCategory))
             for toolToSetup in self.tools[toolCategory]:
-                toolAction = QAction(toolToSetup.name, category)
-                toolAction.setStatusTip(toolToSetup.description)
+                toolAction = QAction(tr(toolToSetup.name), category)
+                toolAction.setStatusTip(tr(toolToSetup.description))
                 toolAction.triggered.connect(toolToSetup.show)
                 category.addAction(toolAction)
 

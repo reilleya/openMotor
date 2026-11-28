@@ -8,6 +8,7 @@ import motorlib
 
 from .polygonEditor import PolygonEditor
 from .tabularEditor import TabularEditor
+from ..i18n import enum_label
 
 class PropertyEditor(QWidget):
 
@@ -67,9 +68,14 @@ class PropertyEditor(QWidget):
         elif isinstance(prop, motorlib.properties.EnumProperty):
             self.editor = QComboBox()
 
-            self.editor.addItems(self.prop.values)
-            self.editor.setCurrentText(self.prop.value)
-            self.editor.currentTextChanged.connect(self.valueChanged.emit)
+            # 显示中文、数据保持英文：存档里存的是 self.prop.value，
+            # 所以必须走 userData，不能用 currentText()
+            for value in self.prop.values:
+                self.editor.addItem(enum_label(value), value)
+            currentIndex = self.editor.findData(self.prop.value)
+            if currentIndex >= 0:
+                self.editor.setCurrentIndex(currentIndex)
+            self.editor.currentIndexChanged.connect(self.valueChanged.emit)
 
             self.layout().addWidget(self.editor)
 
@@ -106,7 +112,7 @@ class PropertyEditor(QWidget):
             return self.editor.isChecked()
 
         if isinstance(self.prop, motorlib.properties.EnumProperty):
-            return self.editor.currentText()
+            return self.editor.currentData()
 
         if isinstance(self.prop, motorlib.properties.PolygonProperty):
             return self.editor.points

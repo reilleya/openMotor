@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Preferences</string>
+   <string>偏好设置</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -25,13 +25,13 @@
      </property>
      <widget class="QWidget" name="tabGeneral">
       <attribute name="title">
-       <string>General</string>
+       <string>常规</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <item>
         <widget class="QLabel" name="label">
          <property name="text">
-          <string>Set the default motor configuration. Every motor you create will copy its configuration from these settings, and they can be changed for each motor individually in the grain table. </string>
+          <string>设置默认的发动机配置。此后新建的每台发动机都会复制这些设置；每台发动机的配置也可在药柱表格中单独修改。</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>
@@ -52,7 +52,7 @@
      </widget>
      <widget class="QWidget" name="tabUnits">
       <attribute name="title">
-       <string>Units</string>
+       <string>单位</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>

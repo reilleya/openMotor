@@ -109,7 +109,7 @@
            </size>
           </property>
           <property name="text">
-           <string>Propellant Editor</string>
+           <string>推进剂编辑器</string>
           </property>
          </widget>
         </item>
@@ -158,12 +158,12 @@
         </attribute>
         <column>
          <property name="text">
-          <string>Type</string>
+          <string>类型</string>
          </property>
         </column>
         <column>
          <property name="text">
-          <string>Details</string>
+          <string>详情</string>
          </property>
         </column>
        </widget>
@@ -199,21 +199,21 @@
         <item>
          <widget class="QPushButton" name="pushButtonEditGrain">
           <property name="text">
-           <string>Edit</string>
+           <string>编辑</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QPushButton" name="pushButtonCopyGrain">
           <property name="text">
-           <string>Copy</string>
+           <string>复制</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QPushButton" name="pushButtonDeleteGrain">
           <property name="text">
-           <string>Delete</string>
+           <string>删除</string>
           </property>
          </widget>
         </item>
@@ -227,7 +227,7 @@
         <item>
          <widget class="QPushButton" name="pushButtonAddGrain">
           <property name="text">
-           <string>Add Grain</string>
+           <string>添加药柱</string>
           </property>
          </widget>
         </item>
@@ -271,7 +271,7 @@
          </size>
         </property>
         <property name="title">
-         <string>Motor Statistics</string>
+         <string>发动机性能统计</string>
         </property>
         <layout class="QGridLayout" name="gridLayout">
          <property name="leftMargin">
@@ -291,7 +291,7 @@
            <item>
             <widget class="QLabel" name="labelMotorDesignationText">
              <property name="text">
-              <string>Motor Designation:</string>
+              <string>发动机型号：</string>
              </property>
             </widget>
            </item>
@@ -309,7 +309,7 @@
            <item>
             <widget class="QLabel" name="labelDeliveredISPText">
              <property name="text">
-              <string>Delivered ISP:</string>
+              <string>实际比冲：</string>
              </property>
             </widget>
            </item>
@@ -327,7 +327,7 @@
            <item>
             <widget class="QLabel" name="labelPeakPressureText">
              <property name="text">
-              <string>Peak Pressure:</string>
+              <string>峰值压强：</string>
              </property>
             </widget>
            </item>
@@ -345,7 +345,7 @@
            <item>
             <widget class="QLabel" name="labelPeakKNText">
              <property name="text">
-              <string>Peak Kn:</string>
+              <string>峰值 Kn：</string>
              </property>
             </widget>
            </item>
@@ -363,7 +363,7 @@
            <item>
             <widget class="QLabel" name="labelBurnTimeText">
              <property name="text">
-              <string>Burn Time:</string>
+              <string>燃烧时间：</string>
              </property>
             </widget>
            </item>
@@ -381,7 +381,7 @@
            <item>
             <widget class="QLabel" name="labelImpulseText">
              <property name="text">
-              <string>Impulse:</string>
+              <string>总冲：</string>
              </property>
             </widget>
            </item>
@@ -399,7 +399,7 @@
            <item>
             <widget class="QLabel" name="labelPropellantDimensionsText">
              <property name="text">
-              <string>Propellant Dimensions:</string>
+              <string>装药尺寸：</string>
              </property>
             </widget>
            </item>
@@ -417,7 +417,7 @@
            <item>
             <widget class="QLabel" name="labelPeakMassFluxText">
              <property name="text">
-              <string>Peak Mass Flux:</string>
+              <string>峰值质量流密度：</string>
              </property>
             </widget>
            </item>
@@ -435,7 +435,7 @@
            <item>
             <widget class="QLabel" name="labelPortThroatRatioText">
              <property name="text">
-              <string>Port/Throat Ratio:</string>
+              <string>通道-喉部面积比：</string>
              </property>
             </widget>
            </item>
@@ -453,7 +453,7 @@
            <item>
             <widget class="QLabel" name="labelInitialKNText">
              <property name="text">
-              <string>Initial Kn:</string>
+              <string>初始 Kn：</string>
              </property>
             </widget>
            </item>
@@ -471,7 +471,7 @@
            <item>
             <widget class="QLabel" name="labelAveragePressureText">
              <property name="text">
-              <string>Average Pressure:</string>
+              <string>平均压强：</string>
              </property>
             </widget>
            </item>
@@ -489,7 +489,7 @@
            <item>
             <widget class="QLabel" name="labelPropellantMassText">
              <property name="text">
-              <string>Propellant Mass:</string>
+              <string>装药质量：</string>
              </property>
             </widget>
            </item>
@@ -507,7 +507,7 @@
            <item>
             <widget class="QLabel" name="labelVolumeLoadingText">
              <property name="text">
-              <string>Volume Loading:</string>
+              <string>装填率：</string>
              </property>
             </widget>
            </item>
@@ -525,7 +525,7 @@
            <item>
             <widget class="QLabel" name="labelIdealThrustCoefficientText">
              <property name="text">
-              <string>Ideal Thrust Coefficient:</string>
+              <string>理想推力系数：</string>
              </property>
             </widget>
            </item>
@@ -543,7 +543,7 @@
            <item>
             <widget class="QLabel" name="labelDeliveredThrustCoefficientText">
              <property name="text">
-              <string>Delivered Thrust Coefficient:</string>
+              <string>实际推力系数：</string>
              </property>
             </widget>
            </item>
@@ -574,22 +574,22 @@
    </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
-     <string>File</string>
+     <string>文件</string>
     </property>
     <widget class="QMenu" name="menuExport">
      <property name="title">
-      <string>Export</string>
+      <string>导出</string>
      </property>
      <addaction name="separator"/>
     </widget>
     <widget class="QMenu" name="menuImport">
      <property name="title">
-      <string>Import</string>
+      <string>导入</string>
      </property>
     </widget>
     <widget class="QMenu" name="menuOpen_Recent">
      <property name="title">
-      <string>Open Recent</string>
+      <string>最近打开</string>
      </property>
     </widget>
     <addaction name="actionNew"/>
@@ -605,14 +605,14 @@
    </widget>
    <widget class="QMenu" name="menuSimulate">
     <property name="title">
-     <string>Simulate</string>
+     <string>仿真</string>
     </property>
     <addaction name="separator"/>
     <addaction name="actionRunSimulation"/>
    </widget>
    <widget class="QMenu" name="menuEdit">
     <property name="title">
-     <string>Edit</string>
+     <string>编辑</string>
     </property>
     <addaction name="actionUndo"/>
     <addaction name="actionRedo"/>
@@ -622,13 +622,13 @@
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
-     <string>Help</string>
+     <string>帮助</string>
     </property>
     <addaction name="actionAboutOpenMotor"/>
    </widget>
    <widget class="QMenu" name="menuTools">
     <property name="title">
-     <string>Tools</string>
+     <string>工具</string>
     </property>
    </widget>
    <addaction name="menuFile"/>
@@ -639,7 +639,7 @@
   </widget>
   <action name="actionQuit">
    <property name="text">
-    <string>Quit</string>
+    <string>退出</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Q</string>
@@ -647,7 +647,7 @@
   </action>
   <action name="actionOpen">
    <property name="text">
-    <string>Open</string>
+    <string>打开</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+O</string>
@@ -655,7 +655,7 @@
   </action>
   <action name="actionSave">
    <property name="text">
-    <string>Save</string>
+    <string>保存</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+S</string>
@@ -663,7 +663,7 @@
   </action>
   <action name="actionRunSimulation">
    <property name="text">
-    <string>Run Simulation</string>
+    <string>运行仿真</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+R</string>
@@ -671,7 +671,7 @@
   </action>
   <action name="actionPreferences">
    <property name="text">
-    <string>Preferences</string>
+    <string>偏好设置</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+P</string>
@@ -679,12 +679,12 @@
   </action>
   <action name="actionAboutOpenMotor">
    <property name="text">
-    <string>About openMotor</string>
+    <string>关于 openMotor</string>
    </property>
   </action>
   <action name="actionNew">
    <property name="text">
-    <string>New</string>
+    <string>新建</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+N</string>
@@ -695,12 +695,12 @@
   </action>
   <action name="actionPropellantEditor">
    <property name="text">
-    <string>Propellant Editor</string>
+    <string>推进剂编辑器</string>
    </property>
   </action>
   <action name="actionUndo">
    <property name="text">
-    <string>Undo</string>
+    <string>撤销</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Z</string>
@@ -708,7 +708,7 @@
   </action>
   <action name="actionRedo">
    <property name="text">
-    <string>Redo</string>
+    <string>重做</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Y</string>
@@ -716,7 +716,7 @@
   </action>
   <action name="actionSaveAs">
    <property name="text">
-    <string>Save As</string>
+    <string>另存为</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Shift+S</string>

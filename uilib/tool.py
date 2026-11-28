@@ -4,6 +4,7 @@ import motorlib
 
 from .logger import logger
 from .widgets.collectionEditor import CollectionEditor
+from .i18n import tr
 
 
 class Tool(QDialog):
@@ -22,11 +23,11 @@ class Tool(QDialog):
         # Previously entered value(s), if any
         self.previousValues = None
 
-        self.setWindowTitle(self.name)
+        self.setWindowTitle(tr(self.name))
         self.setWindowIcon(QApplication.instance().icon)
         self.setLayout(QVBoxLayout())
 
-        self.descLabel = QLabel(self.description)
+        self.descLabel = QLabel(tr(self.description))
         self.descLabel.setWordWrap(True)
         self.layout().addWidget(self.descLabel)
 

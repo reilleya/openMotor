@@ -2,6 +2,7 @@ from PyQt6.QtWidgets import QGroupBox, QCheckBox, QRadioButton, QVBoxLayout
 from PyQt6.QtCore import pyqtSignal, Qt
 
 import motorlib
+from ..i18n import tr
 
 class ChannelSelector(QGroupBox):
 
@@ -19,9 +20,9 @@ class ChannelSelector(QGroupBox):
         for channel in simres.channels:
             if channel not in exclude:
                 if multiselect:
-                    check = QCheckBox(simres.channels[channel].name)
+                    check = QCheckBox(tr(simres.channels[channel].name))
                 else:
-                    check = QRadioButton(simres.channels[channel].name)
+                    check = QRadioButton(tr(simres.channels[channel].name))
                 self.layout().addWidget(check)
                 self.checks[channel] = check
                 if default is not None:

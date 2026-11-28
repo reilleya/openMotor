@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>数据表</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -37,7 +37,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Add Pressure Range</string>
+        <string>添加压强区间</string>
        </property>
       </widget>
      </item>
@@ -50,7 +50,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Remove Pressure Range</string>
+        <string>删除压强区间</string>
        </property>
       </widget>
      </item>

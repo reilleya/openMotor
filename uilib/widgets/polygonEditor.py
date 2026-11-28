@@ -7,6 +7,7 @@ from PyQt6.QtCore import pyqtSignal
 import ezdxf
 import ezdxf.path
 import motorlib
+from ..i18n import tr
 
 class PolygonEditor(QWidget):
 
@@ -16,7 +17,7 @@ class PolygonEditor(QWidget):
         super().__init__(parent)
         self.setLayout(QHBoxLayout())
 
-        self.selectButton = QPushButton('Select')
+        self.selectButton = QPushButton(tr('Select'))
         self.selectButton.pressed.connect(self.loadDXF)
         self.layout().addWidget(self.selectButton)
 
@@ -26,7 +27,7 @@ class PolygonEditor(QWidget):
 
     def loadDXF(self, path=None):
         if path is None:
-            path = QFileDialog.getOpenFileName(None, 'Load core geometry', '', 'DXF Files (*.dxf *.DXF)')[0]
+            path = QFileDialog.getOpenFileName(None, tr('Load core geometry'), '', tr('DXF Files (*.dxf *.DXF)'))[0]
         if path != '': # If they cancel the dialog, path will be an empty string
             dwg = ezdxf.readfile(path)
             msp = dwg.modelspace()

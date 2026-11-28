@@ -1,6 +1,8 @@
 from PyQt6.QtCore import QObject
 from PyQt6.QtWidgets import QFileDialog, QApplication
 
+from .i18n import tr, trf
+
 class Converter(QObject):
     def __init__(self, manager, name, description, fileTypes):
         super().__init__()
@@ -11,7 +13,7 @@ class Converter(QObject):
         self.menu = None
 
     def getFileTypeString(self):
-        return ";;".join([self.fileTypes[key] + " (*" + key + ")" for key in self.fileTypes.keys()])
+        return ";;".join([tr(self.fileTypes[key]) + " (*" + key + ")" for key in self.fileTypes.keys()])
 
     def showFileSelector(self):
         pass
@@ -29,7 +31,7 @@ class Exporter(Converter):
 
     def showFileSelector(self):
         """Open a dialog to pick the file to save to"""
-        title = 'Export {}'.format(self.name)
+        title = trf('Export {}', tr(self.name))
         types = self.getFileTypeString()
         if not self.confirmOverwrite:
             path = QFileDialog.getSaveFileName(None, title, '', types, options=QFileDialog.Option.DontConfirmOverwrite)[0]
@@ -54,9 +56,9 @@ class Exporter(Converter):
             try:
                 self.doConversion(path, config)
             except Exception as error:
-                QApplication.instance().outputException(error, "Export to '{}' failed:".format(path))
+                QApplication.instance().outputException(error, trf("Export to '{}' failed:", path))
         else:
-            self.manager.app.outputMessage(self.reqNotMet)
+            self.manager.app.outputMessage(tr(self.reqNotMet))
 
     def doConversion(self, path, config):
         pass
@@ -73,7 +75,7 @@ class Importer(Converter):
     def showFileSelector(self):
         """Open a dialog to pick the file to load"""
         if self.manager.unsavedCheck():
-            path = QFileDialog.getOpenFileName(None, 'Import {}'.format(self.name), '', self.getFileTypeString())[0]
+            path = QFileDialog.getOpenFileName(None, trf('Import {}', tr(self.name)), '', self.getFileTypeString())[0]
             if path != '':
                 return path
         return None
@@ -88,4 +90,4 @@ class Importer(Converter):
         try:
             self.doConversion(path)
         except Exception as error:
-            QApplication.instance().outputException(error, "Import of '{}' failed:".format(path))
+            QApplication.instance().outputException(error, trf("Import of '{}' failed:", path))

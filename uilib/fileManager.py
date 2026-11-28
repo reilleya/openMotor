@@ -8,6 +8,7 @@ import motorlib
 from .fileIO import saveFile, loadFile, fileTypes, getConfigPath
 from .helpers import FLAGS_NO_ICON, excludeKeys
 from .logger import logger
+from .i18n import tr, trf
 
 class FileManager(QObject):
 
@@ -71,7 +72,7 @@ class FileManager(QObject):
                 self.savedVersion = self.currentVersion
                 self.sendTitleUpdate()
             except Exception as exc:
-                self.app.outputException(exc, "An error occurred while saving the file: ")
+                self.app.outputException(exc, tr("An error occurred while saving the file: "))
 
     # Asks for a new file name and saves the motor
     def saveAs(self):
@@ -85,7 +86,7 @@ class FileManager(QObject):
     def load(self, path=None):
         if self.unsavedCheck():
             if path is None:
-                path = QFileDialog.getOpenFileName(None, 'Load motor', '', 'Motor Files (*.ric)')[0]
+                path = QFileDialog.getOpenFileName(None, tr('Load motor'), '', tr('Motor Files (*.ric)'))[0]
             if path != '': # If they cancel the dialog, path will be an empty string
                 try:
                     res = loadFile(path, fileTypes.MOTOR)
@@ -96,7 +97,7 @@ class FileManager(QObject):
                         self.addRecentFile(path)
                         return True
                 except Exception as exc:
-                    self.app.outputException(exc, "An error occurred while loading the file: ")
+                    self.app.outputException(exc, tr("An error occurred while loading the file: "))
 
         return False # If no file is loaded, return false
 
@@ -167,8 +168,8 @@ class FileManager(QObject):
         msg = QMessageBox()
 
         msg.setWindowFlags(FLAGS_NO_ICON)
-        msg.setText("The current file has unsaved changes. Close without saving?")
-        msg.setWindowTitle("Close without saving?")
+        msg.setText(tr("The current file has unsaved changes. Close without saving?"))
+        msg.setWindowTitle(tr("Close without saving?"))
         msg.setStandardButtons(
             QMessageBox.StandardButton.Save
             | QMessageBox.StandardButton.Discard
@@ -188,7 +189,7 @@ class FileManager(QObject):
 
     # Pops up a save file dialog and returns the path, or None if it is canceled
     def showSaveDialog(self):
-        path = QFileDialog.getSaveFileName(None, 'Save motor', '', 'Motor Files (*.ric)')[0]
+        path = QFileDialog.getSaveFileName(None, tr('Save motor'), '', tr('Motor Files (*.ric)'))[0]
         if path == '' or path is None:
             return None
 
@@ -213,13 +214,13 @@ class FileManager(QObject):
                 motorProperties = excludeKeys(motor.propellant.getProperties(), ['name'])
                 if libraryProperties == motorProperties:
                     message = 'The propellant from the loaded motor ("{}") was not in the library, but the properties match "{}" from the library. Should the loaded motor be updated to use this propellant?'
-                    shouldDeDupe = self.app.promptYesNo(message.format(motor.propellant.getProperty('name'), libraryPropellantName))
+                    shouldDeDupe = self.app.promptYesNo(trf(message, motor.propellant.getProperty('name'), libraryPropellantName))
                     if shouldDeDupe:
                         motor.propellant.setProperty('name', libraryPropellantName)
                         return motor
 
-            self.app.outputMessage('The propellant from the loaded motor was not in the library, so it was added as "{}"'.format(originalName),
-                                   'New propellant added')
+            self.app.outputMessage(trf('The propellant from the loaded motor was not in the library, so it was added as "{}"', originalName),
+                                   tr('New propellant added'))
             propManager.propellants.append(motor.propellant)
             propManager.savePropellants()
             logger.log('Propellant from loaded motor added to library under original name "{}"'.format(originalName))
@@ -235,16 +236,16 @@ class FileManager(QObject):
                 # If this isn't the first loop, we need to change the name to add the number
                 if addedNumber != 0:
                     motor.propellant.setProperty('name', name)
-                    message = 'Propellant from loaded motor has the same name as one in the library ("{}"), but their properties do not match. It does match "{}", so it has been updated to that propellant.'.format(originalName, name)
-                    self.app.outputMessage(message)
+                    message = 'Propellant from loaded motor has the same name as one in the library ("{}"), but their properties do not match. It does match "{}", so it has been updated to that propellant.'
+                    self.app.outputMessage(trf(message, originalName, name))
                 return motor
             addedNumber += 1
             name = '{} ({})'.format(originalName, addedNumber)
         motor.propellant.setProperty('name', '{} ({})'.format(originalName, addedNumber))
         propManager.propellants.append(motor.propellant)
         propManager.savePropellants()
-        self.app.outputMessage('The propellant from the loaded motor matches an existing item in the library, but they have different properties. The propellant from the motor has been added to the library as "{}"'.format(motor.propellant.getProperty('name')),
-                               'New propellant added')
+        self.app.outputMessage(trf('The propellant from the loaded motor matches an existing item in the library, but they have different properties. The propellant from the motor has been added to the library as "{}"', motor.propellant.getProperty('name')),
+                               tr('New propellant added'))
 
         return motor
 

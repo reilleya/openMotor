@@ -1,6 +1,8 @@
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 
+from ..i18n import tr, trf
+
 def selectGrains(data, grains):
     # Returns the data corresponding to specific grains from data structured like [[G1, G2], [G1, G2], [G1, G2]...]
     out = []
@@ -51,18 +53,18 @@ class GraphWidget(FigureCanvas):
                 self.plot.plot(xData, channel.getData(yUnit))
             if channel.valueType in (int, float):
                 if yUnit != '':
-                    legend.append('{} - {}'.format(channel.name, yUnit))
+                    legend.append('{} - {}'.format(tr(channel.name), yUnit))
                 else:
-                    legend.append(channel.name)
+                    legend.append(tr(channel.name))
             elif channel.valueType in (list, tuple):
                 for i in range(len(channel.getData()[0])):
                     if i in grains:
                         if yUnit != '':
-                            legend.append('{} - Grain {} - {}'.format(channel.name, i + 1, yUnit))
+                            legend.append(trf('{} - Grain {} - {}', tr(channel.name), i + 1, yUnit))
                         else:
-                            legend.append('{} - Grain {}'.format(channel.name, i + 1))
+                            legend.append(trf('{} - Grain {}', tr(channel.name), i + 1))
         self.plot.legend(legend)
-        self.plot.set_xlabel('{} - {}'.format(simResult.channels[xChannel].name, xAxisUnit))
+        self.plot.set_xlabel('{} - {}'.format(tr(simResult.channels[xChannel].name), xAxisUnit))
         self.plot.grid(True)
 
     def saveImage(self, simResult, xChannel, yChannels, grains, path):

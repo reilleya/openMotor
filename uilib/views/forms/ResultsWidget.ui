@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Results</string>
+   <string>结果</string>
   </property>
   <layout class="QHBoxLayout" name="horizontalLayout_2">
    <item>
@@ -24,7 +24,7 @@
      </property>
      <widget class="QWidget" name="tabGraph">
       <attribute name="title">
-       <string>Graph</string>
+       <string>曲线图</string>
       </attribute>
       <layout class="QHBoxLayout" name="horizontalLayout">
        <item>
@@ -96,7 +96,7 @@
      </widget>
      <widget class="QWidget" name="tabGrains">
       <attribute name="title">
-       <string>Grains</string>
+       <string>药柱</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
@@ -109,27 +109,27 @@
          </property>
          <row>
           <property name="text">
-           <string>Port</string>
+           <string>内孔</string>
           </property>
          </row>
          <row>
           <property name="text">
-           <string>Mass</string>
+           <string>质量</string>
           </property>
          </row>
          <row>
           <property name="text">
-           <string>Mass Flow (Port)</string>
+           <string>质量流量（内孔）</string>
           </property>
          </row>
          <row>
           <property name="text">
-           <string>Mass Flux (Port)</string>
+           <string>质量流密度（内孔）</string>
           </property>
          </row>
          <row>
           <property name="text">
-           <string>Web</string>
+           <string>肉厚</string>
           </property>
          </row>
         </widget>
@@ -142,13 +142,13 @@
          <item>
           <widget class="QGroupBox" name="groupBox_2">
            <property name="title">
-            <string>Consumed</string>
+            <string>已消耗</string>
            </property>
            <layout class="QFormLayout" name="formLayout_2">
             <item row="0" column="0">
              <widget class="QLabel" name="labelTimeProgressText">
               <property name="text">
-               <string>Burn Time:</string>
+               <string>燃烧时间：</string>
               </property>
              </widget>
             </item>
@@ -162,7 +162,7 @@
             <item row="1" column="0">
              <widget class="QLabel" name="labelImpulseProgressText">
               <property name="text">
-               <string>Impulse:</string>
+               <string>总冲：</string>
               </property>
              </widget>
             </item>
@@ -176,7 +176,7 @@
             <item row="2" column="0">
              <widget class="QLabel" name="labelMassProgressText">
               <property name="text">
-               <string>Propellant Mass:</string>
+               <string>装药质量：</string>
               </property>
              </widget>
             </item>
@@ -190,7 +190,7 @@
             <item row="3" column="0">
              <widget class="QLabel" name="labelISPProgressText">
               <property name="text">
-               <string>ISP:</string>
+               <string>比冲：</string>
               </property>
              </widget>
             </item>
@@ -207,13 +207,13 @@
          <item>
           <widget class="QGroupBox" name="groupBox_3">
            <property name="title">
-            <string>Remaining</string>
+            <string>剩余</string>
            </property>
            <layout class="QFormLayout" name="formLayout_3">
             <item row="0" column="0">
              <widget class="QLabel" name="labelTimeRemainingText">
               <property name="text">
-               <string>Burn Time:</string>
+               <string>燃烧时间：</string>
               </property>
              </widget>
             </item>
@@ -227,7 +227,7 @@
             <item row="1" column="0">
              <widget class="QLabel" name="labelImpulseRemainingText">
               <property name="text">
-               <string>Impulse:</string>
+               <string>总冲：</string>
               </property>
              </widget>
             </item>
@@ -241,7 +241,7 @@
             <item row="2" column="0">
              <widget class="QLabel" name="labelMassRemainingText">
               <property name="text">
-               <string>Propellant Mass:</string>
+               <string>装药质量：</string>
               </property>
              </widget>
             </item>
@@ -255,7 +255,7 @@
             <item row="3" column="0">
              <widget class="QLabel" name="labelISPRemainingText">
               <property name="text">
-               <string>ISP:</string>
+               <string>比冲：</string>
               </property>
              </widget>
             </item>
@@ -288,7 +288,7 @@
      </widget>
      <widget class="QWidget" name="tabAlerts">
       <attribute name="title">
-       <string>Alerts</string>
+       <string>告警</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <item>
@@ -298,22 +298,22 @@
          </property>
          <column>
           <property name="text">
-           <string>Level</string>
+           <string>级别</string>
           </property>
          </column>
          <column>
           <property name="text">
-           <string>Type</string>
+           <string>类型</string>
           </property>
          </column>
          <column>
           <property name="text">
-           <string>Location</string>
+           <string>位置</string>
           </property>
          </column>
          <column>
           <property name="text">
-           <string>Details</string>
+           <string>详情</string>
           </property>
          </column>
         </widget>

@@ -26,7 +26,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Propellant Editor</string>
+   <string>推进剂编辑器</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -71,7 +71,7 @@
        <item>
         <widget class="QPushButton" name="pushButtonNewPropellant">
          <property name="text">
-          <string>New</string>
+          <string>新建</string>
          </property>
         </widget>
        </item>
@@ -83,21 +83,21 @@
          <item>
           <widget class="QPushButton" name="pushButtonEdit">
            <property name="text">
-            <string>Edit</string>
+            <string>编辑</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pushButtonCopy">
            <property name="text">
-            <string>Copy</string>
+            <string>复制</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pushButtonDelete">
            <property name="text">
-            <string>Delete</string>
+            <string>删除</string>
            </property>
           </widget>
          </item>

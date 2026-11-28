@@ -17,7 +17,7 @@
    </sizepolicy>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>推进剂预览</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -60,7 +60,7 @@
        </size>
       </property>
       <attribute name="title">
-       <string>Alerts</string>
+       <string>告警</string>
       </attribute>
      </widget>
      <widget class="BurnrateGraph" name="tabBurnRate">
@@ -77,7 +77,7 @@
        </size>
       </property>
       <attribute name="title">
-       <string>Burn Rate</string>
+       <string>燃速</string>
       </attribute>
      </widget>
      <widget class="PropellantPressureGraph" name="tabPressure">
@@ -94,7 +94,7 @@
        </size>
       </property>
       <attribute name="title">
-       <string>Pressure</string>
+       <string>压强</string>
       </attribute>
      </widget>
     </widget>

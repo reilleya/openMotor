@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>药柱预览</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -42,22 +42,22 @@
      </property>
      <widget class="QListWidget" name="tabAlerts">
       <attribute name="title">
-       <string>Alerts</string>
+       <string>告警</string>
       </attribute>
      </widget>
      <widget class="GrainPreviewGraph" name="tabFace">
       <attribute name="title">
-       <string>Face</string>
+       <string>截面</string>
       </attribute>
      </widget>
      <widget class="GrainPreviewGraph" name="tabRegression">
       <attribute name="title">
-       <string>Regression</string>
+       <string>退移曲线</string>
       </attribute>
      </widget>
      <widget class="GrainPreviewGraph" name="tabAreaGraph">
       <attribute name="title">
-       <string>Area Graph</string>
+       <string>燃面曲线</string>
       </attribute>
      </widget>
     </widget>

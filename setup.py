@@ -37,6 +37,6 @@ setup(
     packages=find_packages(),
     url='https://github.com/reilleya/openMotor',
     description='An open-source internal ballistics simulator for rocket motor experimenters',
-    long_description=open('README.md').read(),
+    long_description=open('README.md', encoding='utf-8').read(),
     cmdclass=cmdclass
 )

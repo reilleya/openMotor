@@ -7,6 +7,7 @@ import motorlib.propellant
 
 from ..views.PropMenu_ui import Ui_PropellantDialog
 from ..logger import logger
+from ..i18n import tr
 
 class PropellantMenu(QDialog):
 
@@ -136,8 +137,8 @@ class PropellantMenu(QDialog):
 
         msg = QMessageBox()
         msg.setWindowFlags(FLAGS_NO_ICON);
-        msg.setText("Close without saving current propellant?")
-        msg.setWindowTitle("Close without saving?")
+        msg.setText(tr("Close without saving current propellant?"))
+        msg.setWindowTitle(tr("Close without saving?"))
         msg.setStandardButtons(
             QMessageBox.StandardButton.Save
             | QMessageBox.StandardButton.Discard

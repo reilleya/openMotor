@@ -1,5 +1,7 @@
 openMotor
 ==========
+
+**English** | [简体中文](README.zh-CN.md)
 ![Logo](./resources/oMIconCycles.png)
 
 Overview

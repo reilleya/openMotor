@@ -7,12 +7,13 @@ import motorlib.motor
 from .collectionEditor import CollectionEditor
 from .grainPreviewWidget import GrainPreviewWidget
 from .nozzlePreviewWidget import NozzlePreviewWidget
+from ..i18n import trf
 
 class MotorEditor(CollectionEditor):
     def __init__(self, parent):
         super().__init__(parent, True)
 
-        self.expRatioLabel = QLabel("Expansion ratio: -")
+        self.expRatioLabel = QLabel(trf('Expansion ratio: -'))
         self.expRatioLabel.hide()
         self.stats.addWidget(self.expRatioLabel)
 
@@ -31,9 +32,9 @@ class MotorEditor(CollectionEditor):
             exitDia = self.propertyEditors['exit'].getValue()
             throatDia = self.propertyEditors['throat'].getValue()
             if throatDia == 0:
-                self.expRatioLabel.setText('Expansion ratio: -')
+                self.expRatioLabel.setText(trf('Expansion ratio: -'))
             else:
-                self.expRatioLabel.setText('Expansion ratio: {:.3f}'.format((exitDia / throatDia) ** 2))
+                self.expRatioLabel.setText(trf('Expansion ratio: {:.3f}', (exitDia / throatDia) ** 2))
             nozzle = self.objType()
             nozzle.setProperties(self.getProperties())
             self.nozzlePreview.loadNozzle(nozzle)

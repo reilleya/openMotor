@@ -32,7 +32,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>About openMotor</string>
+   <string>关于 openMotor</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -84,7 +84,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;openMotor ###&lt;/p&gt;&lt;p&gt;Released under the GNU GPL V3 License.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/reilleya/openMotor&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://github.com/reilleya/openMotor&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;Warning: Rocket motors can be dangerous! Always verify calculations before testing a motor, &lt;br/&gt;and test far enough away from people and structures to avoid damage. The results from this&lt;br/&gt;program are provided as an estimate and come with no guarantees.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;openMotor ###&lt;/p&gt;&lt;p&gt;依据 GNU GPL V3 许可协议发布。&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/reilleya/openMotor&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://github.com/reilleya/openMotor&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;警告：火箭发动机具有危险性！试车前务必核对计算结果，&lt;br/&gt;并在远离人员与建筑物的安全距离外试车。本程序给出的结果&lt;br/&gt;仅为估算值，不提供任何保证。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
       </widget>
      </item>
