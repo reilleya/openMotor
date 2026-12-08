@@ -56,6 +56,75 @@ class HemisphericalGrainMethods(unittest.TestCase):
         )
         self.assertIsNone(grain.regressionMap)
 
+    def test_top_cavity_depth_creates_larger_spherical_cavity(self):
+        grain = motorlib.grains.TopHemisphericalGrain()
+        grain.setProperties(
+            {
+                "diameter": 0.1,
+                "portDiameter": 0.02,
+                "cavityDepth": 0.03,
+            }
+        )
+        grain.simulationSetup(self.config)
+
+        portRadius = 0.01
+        cavityDepth = 0.03
+        sphereRadius = (
+            portRadius**2 + cavityDepth**2
+        ) / (2 * cavityDepth)
+        cavityVolume = (
+            math.pi
+            * cavityDepth
+            * (cavityDepth**2 + 3 * portRadius**2)
+            / 6
+        )
+        expectedVolume = (
+            (2 / 3) * math.pi * 0.05**3 - cavityVolume
+        )
+
+        self.assertGreater(2 * sphereRadius, 0.02)
+        self.assertAlmostEqual(
+            grain.getMatingPortArea(0),
+            math.pi * portRadius**2,
+        )
+        self.assertAlmostEqual(
+            grain.getSurfaceAreaAtRegression(0),
+            2 * math.pi * sphereRadius * cavityDepth,
+        )
+        self.assertAlmostEqual(
+            grain.getVolumeAtRegression(0),
+            expectedVolume,
+        )
+
+    def test_deep_top_cavity_area_matches_volume_derivative(self):
+        grain = motorlib.grains.TopHemisphericalGrain()
+        grain.setProperties(
+            {
+                "diameter": 0.1,
+                "portDiameter": 0.02,
+                "cavityDepth": 0.03,
+            }
+        )
+        grain.simulationSetup(self.config)
+        regressions = np.linspace(
+            grain.wallWeb * 0.01, grain.wallWeb * 0.99, 300
+        )
+        step = grain.wallWeb * 1e-5
+        areas = np.array(
+            [grain.getSurfaceAreaAtRegression(reg) for reg in regressions]
+        )
+        volumeDerivatives = np.array(
+            [
+                (
+                    grain.getVolumeAtRegression(reg - step)
+                    - grain.getVolumeAtRegression(reg + step)
+                )
+                / (2 * step)
+                for reg in regressions
+            ]
+        )
+        np.testing.assert_allclose(areas, volumeDerivatives, rtol=1e-7)
+
     def test_volume_loss_matches_integrated_surface_area(self):
         grain = self.makeTop()
         start = 0.003
@@ -205,6 +274,7 @@ class HemisphericalGrainMethods(unittest.TestCase):
             restored.grains[-1], motorlib.grains.BottomHemisphericalGrain
         )
         self.assertEqual(restored.grains[0].getProperty("length"), 0.05)
+        self.assertEqual(restored.grains[0].getProperty("cavityDepth"), 0.02)
         self.assertEqual(restored.grains[-1].getProperty("outletDiameter"), 0.01)
 
     def test_regression_preview_data(self):

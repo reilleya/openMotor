@@ -38,11 +38,15 @@ def grain_profile(grain, regression, samples=160):
     if isinstance(grain, TopHemisphericalGrain):
         x = np.linspace(0, length, samples)
         outer = np.sqrt(np.maximum(radius**2 - (x - length) ** 2, 0))
-        cavityRadius = grain.getProperty("portDiameter") / 2 + regression
+        cavityRadius, cavityCenter = grain.getCavityGeometry(regression)
+        axial = length - x
         inner = np.sqrt(
-            np.maximum(cavityRadius**2 - (x - length) ** 2, 0)
+            np.maximum(
+                cavityRadius**2 - (axial - cavityCenter) ** 2,
+                0,
+            )
         )
-        inner[x < length - cavityRadius] = 0
+        inner[np.abs(axial - cavityCenter) > cavityRadius] = 0
         return x, outer, np.minimum(inner, outer)
 
     if isinstance(grain, BottomHemisphericalGrain):

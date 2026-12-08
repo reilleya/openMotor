@@ -215,9 +215,154 @@ class AxisymmetricHemisphericalGrain(Grain):
 
 
 class TopHemisphericalGrain(AxisymmetricHemisphericalGrain):
-    """Forward capsule cap with a closed hemispherical combustion cavity."""
+    """Forward capsule cap with a closed spherical-cap combustion cavity."""
 
     geomName = "Top Hemispherical Grain"
+
+    def __init__(self):
+        super().__init__()
+        self.props["cavityDepth"] = FloatProperty(
+            "Cavity depth", "m", 0, maximumRefDiameter
+        )
+
+    def setProperty(self, prop, value):
+        setDefaultDepth = (
+            prop == "portDiameter"
+            and self.props["cavityDepth"].getValue() == 0
+        )
+        super().setProperty(prop, value)
+        if setDefaultDepth:
+            self.props["cavityDepth"].setValue(value / 2)
+
+    def getCavityGeometry(self, regDist=0):
+        portRadius = self.props["portDiameter"].getValue() / 2
+        cavityDepth = self.props["cavityDepth"].getValue()
+        if cavityDepth <= 0:
+            return 0, 0
+        sphereRadius = (
+            portRadius**2 + cavityDepth**2
+        ) / (2 * cavityDepth)
+        center = cavityDepth - sphereRadius
+        return sphereRadius + max(regDist, 0), center
+
+    def _getVoidMask(self, radial, axial):
+        sphereRadius, center = self.getCavityGeometry()
+        return radial**2 + (axial - center) ** 2 <= sphereRadius**2
+
+    def _getWallWeb(self):
+        radius = self.props["diameter"].getValue() / 2
+        sphereRadius, center = self.getCavityGeometry()
+        if center >= 0:
+            farthestPoint = math.sqrt(radius**2 + center**2)
+        else:
+            farthestPoint = radius - center
+        return max(farthestPoint - sphereRadius, 0)
+
+    @staticmethod
+    def _getAxialIntervals(radius, sphereRadius, center):
+        points = [0, radius, center - sphereRadius, center + sphereRadius]
+        if center != 0:
+            intersection = (
+                radius**2 - sphereRadius**2 + center**2
+            ) / (2 * center)
+            points.append(intersection)
+        points = sorted(
+            {
+                min(max(point, 0), radius)
+                for point in points
+                if math.isfinite(point)
+            }
+        )
+        return zip(points[:-1], points[1:])
+
+    def getSurfaceAreaAtRegression(self, regDist):
+        self._ensureGeometry()
+        if regDist >= self.wallWeb:
+            return 0
+
+        radius = self.props["diameter"].getValue() / 2
+        sphereRadius, center = self.getCavityGeometry(regDist)
+        activeHeight = 0
+        for start, end in self._getAxialIntervals(
+            radius, sphereRadius, center
+        ):
+            midpoint = (start + end) / 2
+            outerRadiusSquared = radius**2 - midpoint**2
+            cavityRadiusSquared = (
+                sphereRadius**2 - (midpoint - center) ** 2
+            )
+            if 0 < cavityRadiusSquared < outerRadiusSquared:
+                activeHeight += end - start
+        return 2 * math.pi * sphereRadius * activeHeight
+
+    def getVolumeAtRegression(self, regDist):
+        self._ensureGeometry()
+        if regDist >= self.wallWeb:
+            return 0
+
+        radius = self.props["diameter"].getValue() / 2
+        sphereRadius, center = self.getCavityGeometry(regDist)
+
+        def outerPrimitive(axial):
+            return radius**2 * axial - axial**3 / 3
+
+        def shellPrimitive(axial):
+            coefficient = radius**2 - sphereRadius**2 + center**2
+            return coefficient * axial - center * axial**2
+
+        volume = 0
+        for start, end in self._getAxialIntervals(
+            radius, sphereRadius, center
+        ):
+            midpoint = (start + end) / 2
+            outerRadiusSquared = radius**2 - midpoint**2
+            cavityRadiusSquared = (
+                sphereRadius**2 - (midpoint - center) ** 2
+            )
+            if cavityRadiusSquared <= 0:
+                volume += outerPrimitive(end) - outerPrimitive(start)
+            elif cavityRadiusSquared < outerRadiusSquared:
+                volume += shellPrimitive(end) - shellPrimitive(start)
+        return math.pi * max(volume, 0)
+
+    def getMatingPortArea(self, regDist):
+        sphereRadius, center = self.getCavityGeometry(regDist)
+        portRadius = math.sqrt(
+            max(sphereRadius**2 - center**2, 0)
+        )
+        diameter = min(
+            2 * portRadius,
+            self.props["diameter"].getValue(),
+        )
+        return geometry.circleArea(diameter)
+
+    def getDetailsString(self, lengthUnit="m"):
+        return "{}, Cavity depth: {}".format(
+            super().getDetailsString(lengthUnit),
+            self.props["cavityDepth"].dispFormat(lengthUnit),
+        )
+
+    def getGeometryErrors(self):
+        errors = super().getGeometryErrors()
+        cavityDepth = self.props["cavityDepth"].getValue()
+        radius = self.props["diameter"].getValue() / 2
+        if cavityDepth == 0:
+            errors.append(
+                SimAlert(
+                    SimAlertLevel.ERROR,
+                    SimAlertType.GEOMETRY,
+                    "Cavity depth must not be 0",
+                )
+            )
+        if cavityDepth >= radius and radius > 0:
+            errors.append(
+                SimAlert(
+                    SimAlertLevel.ERROR,
+                    SimAlertType.GEOMETRY,
+                    "Cavity depth must be less than the grain radius",
+                )
+            )
+        return errors
 
 
 class BottomHemisphericalGrain(AxisymmetricHemisphericalGrain):

@@ -98,6 +98,20 @@ class LongitudinalSectionMethods(unittest.TestCase):
         self.assertLess(bottomX[-1], bottom.getProperty("length"))
         self.assertAlmostEqual(bottomOuter[-1], bottomInner[-1])
 
+    def test_top_cavity_depth_bulges_beyond_mating_port(self):
+        top = motorlib.grains.TopHemisphericalGrain()
+        top.setProperties(
+            {
+                "diameter": 0.1,
+                "portDiameter": 0.02,
+                "cavityDepth": 0.03,
+            }
+        )
+        top.simulationSetup(self.config)
+        _, _, inner = grain_profile(top, 0)
+        self.assertAlmostEqual(inner[-1], 0.01)
+        self.assertGreater(np.max(inner), inner[-1])
+
 
 if __name__ == "__main__":
     unittest.main()
