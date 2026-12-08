@@ -40,6 +40,44 @@ class LongitudinalSectionMethods(unittest.TestCase):
         np.testing.assert_allclose(outer, [0.05, 0.05])
         np.testing.assert_allclose(inner, [0, 0])
 
+    def test_conical_grain_has_tapered_growing_port(self):
+        grain = motorlib.grains.ConicalGrain()
+        grain.setProperties(
+            {
+                "diameter": 0.1,
+                "length": 0.2,
+                "forwardCoreDiameter": 0.02,
+                "aftCoreDiameter": 0.04,
+                "inhibitedEnds": "Both",
+            }
+        )
+        grain.simulationSetup(self.config)
+        x0, outer0, inner0 = grain_profile(grain, 0)
+        x1, outer1, inner1 = grain_profile(grain, 0.005)
+        np.testing.assert_allclose(x0, [0, 0.2])
+        np.testing.assert_allclose(outer0, [0.05, 0.05])
+        np.testing.assert_allclose(inner0, [0.01, 0.02])
+        np.testing.assert_allclose(outer1, outer0)
+        self.assertTrue(np.all(inner1 > inner0))
+        self.assertLess(inner1[0], inner1[1])
+
+    def test_inverted_conical_grain_preserves_port_direction(self):
+        grain = motorlib.grains.ConicalGrain()
+        grain.setProperties(
+            {
+                "diameter": 0.1,
+                "length": 0.2,
+                "forwardCoreDiameter": 0.04,
+                "aftCoreDiameter": 0.02,
+                "inhibitedEnds": "Both",
+            }
+        )
+        grain.simulationSetup(self.config)
+        x, outer, inner = grain_profile(grain, 0)
+        np.testing.assert_allclose(x, [0, 0.2])
+        np.testing.assert_allclose(outer, [0.05, 0.05])
+        np.testing.assert_allclose(inner, [0.02, 0.01])
+
     def test_hemispherical_profiles_join_at_full_radius(self):
         top = motorlib.grains.TopHemisphericalGrain()
         top.setProperties({"diameter": 0.1, "portDiameter": 0.04})

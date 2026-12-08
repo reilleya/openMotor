@@ -7,6 +7,7 @@ import numpy as np
 from .grain import PerforatedGrain
 from .grains import (
     BottomHemisphericalGrain,
+    ConicalGrain,
     EndBurningGrain,
     TopHemisphericalGrain,
 )
@@ -58,6 +59,19 @@ def grain_profile(grain, regression, samples=160):
         sphericalVoid[x > cavityRadius] = 0
         inner = np.maximum(sphericalVoid, outletRadius)
         return x, outer, np.minimum(inner, outer)
+
+    if isinstance(grain, ConicalGrain):
+        start, end = grain.getEndPositions(regression)
+        if end <= start:
+            return np.array([]), np.array([]), np.array([])
+        forwardDiameter, aftDiameter, _ = grain.getFrustumInfo(regression)
+        x = np.array([start, end])
+        outer = np.full(2, radius)
+        inner = np.minimum(
+            np.array([forwardDiameter, aftDiameter]) / 2,
+            radius,
+        )
+        return x, outer, inner
 
     if isinstance(grain, EndBurningGrain):
         start, end = grain.getEndPositions(regression)
@@ -160,7 +174,7 @@ def draw_motor_cross_section(
                             linewidth=0.6,
                             alpha=0.8,
                         )
-                    elif isinstance(grain, PerforatedGrain):
+                    elif isinstance(grain, (ConicalGrain, PerforatedGrain)):
                         for endIndex in (0, -1):
                             axis.plot(
                                 [contourX[endIndex] + offset] * 2,
