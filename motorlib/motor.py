@@ -314,6 +314,23 @@ class Motor:
             [grain.getFreeVolume(reg) for grain, reg in zip(self.grains, regDepth)]
         )
 
+    def _getOperatingPressureErrors(self, simRes, burnoutThrustThres):
+        """Return pressure-range errors from points where the motor is actively producing thrust."""
+        forceThreshold = (
+            burnoutThrustThres
+            * 0.01
+            * simRes.channels["force"].getMax()
+        )
+        for pressure, force in zip(
+            simRes.channels["pressure"].getData(),
+            simRes.channels["force"].getData(),
+        ):
+            if force > forceThreshold:
+                errors = self.propellant.getPressureErrors(pressure)
+                if errors:
+                    return errors
+        return []
+
     def calcTotalVolume(self):
         """Calculates the bounding-cylinder volume of the combustion chamber."""
         return sum([grain.getGrainBoundingVolume() for grain in self.grains])
@@ -614,14 +631,13 @@ class Motor:
             alert = SimAlert(SimAlertLevel.ERROR, SimAlertType.VALUE, desc, "Motor")
             simRes.addAlert(alert)
 
-        # Note that this only adds all errors found on the first datapoint where there were errors to avoid repeating
-        # errors. It should be revisited if getPressureErrors ever returns multiple types of errors
-        for pressure in simRes.channels["pressure"].getData():
-            if pressure > 0:
-                err = self.propellant.getPressureErrors(pressure)
-                if len(err) > 0:
-                    simRes.addAlert(err[0])
-                    break
+        # Ignore the final sub-threshold point used to detect burnout. Its low
+        # pressure is not part of the motor's active operating range.
+        pressureErrors = self._getOperatingPressureErrors(
+            simRes, burnoutThrustThres
+        )
+        if pressureErrors:
+            simRes.addAlert(pressureErrors[0])
 
         return simRes
 
