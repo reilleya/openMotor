@@ -78,6 +78,15 @@ class TestMotorMethods(unittest.TestCase):
             1,
         )
 
+    def test_thrust_extrema_exclude_shutdown_from_minimum(self):
+        motor = motorlib.motor.Motor()
+        result = motorlib.simResult.SimulationResult(motor)
+        for force in (0, 10, 100, 25, 0):
+            result.channels['force'].addData(force)
+
+        self.assertEqual(result.getMaxForce(), 100)
+        self.assertEqual(result.getMinForce(), 10)
+
     @staticmethod
     def _motor_with_pressure_range():
         motor = motorlib.motor.Motor()

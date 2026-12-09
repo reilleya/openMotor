@@ -1,7 +1,13 @@
 import sys
 from threading import Thread
 
-from PyQt6.QtWidgets import QMainWindow, QTableWidgetItem, QHeaderView
+from PyQt6.QtWidgets import (
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QMainWindow,
+    QTableWidgetItem,
+)
 from PyQt6.QtCore import Qt
 
 import motorlib
@@ -25,9 +31,23 @@ class Window(QMainWindow):
 
         self.app.propellantManager.updated.connect(self.propListChanged)
 
+        self.ui.groupBox.setMinimumHeight(200)
+        self.ui.groupBox.setMaximumHeight(200)
+        self.ui.labelPeakThrust = QLabel("-")
+        peakThrustLayout = QHBoxLayout()
+        peakThrustLayout.addWidget(QLabel("Peak Thrust:"))
+        peakThrustLayout.addWidget(self.ui.labelPeakThrust)
+        self.ui.gridLayout.addLayout(peakThrustLayout, 5, 0)
+        self.ui.labelMinimumThrust = QLabel("-")
+        minimumThrustLayout = QHBoxLayout()
+        minimumThrustLayout.addWidget(QLabel("Minimum Thrust:"))
+        minimumThrustLayout.addWidget(self.ui.labelMinimumThrust)
+        self.ui.gridLayout.addLayout(minimumThrustLayout, 5, 1)
+
         self.motorStatLabels = [self.ui.labelMotorDesignation, self.ui.labelImpulse, self.ui.labelDeliveredISP, self.ui.labelBurnTime,  self.ui.labelVolumeLoading,
                                 self.ui.labelAveragePressure, self.ui.labelPeakPressure, self.ui.labelInitialKN, self.ui.labelPeakKN, self.ui.labelIdealThrustCoefficient,
-                                self.ui.labelPropellantMass, self.ui.labelPropellantDimensions, self.ui.labelPortThroatRatio, self.ui.labelPeakMassFlux, self.ui.labelDeliveredThrustCoefficient
+                                self.ui.labelPropellantMass, self.ui.labelPropellantDimensions, self.ui.labelPortThroatRatio, self.ui.labelPeakMassFlux, self.ui.labelDeliveredThrustCoefficient,
+                                self.ui.labelPeakThrust, self.ui.labelMinimumThrust
                                ]
 
         self.app.fileManager.fileNameChanged.connect(self.updateWindowTitle)
@@ -302,6 +322,8 @@ class Window(QMainWindow):
 
         self.ui.labelAveragePressure.setText(self.formatMotorStat(simResult.getAveragePressure(), 'Pa'))
         self.ui.labelPeakPressure.setText(self.formatMotorStat(simResult.getMaxPressure(), 'Pa'))
+        self.ui.labelPeakThrust.setText(self.formatMotorStat(simResult.getMaxForce(), 'N'))
+        self.ui.labelMinimumThrust.setText(self.formatMotorStat(simResult.getMinForce(), 'N'))
         self.ui.labelInitialKN.setText(self.formatMotorStat(simResult.getInitialKN(), ''))
         self.ui.labelPeakKN.setText(self.formatMotorStat(simResult.getPeakKN(), ''))
         self.ui.labelIdealThrustCoefficient.setText(self.formatMotorStat(simResult.getIdealThrustCoefficient(), ''))
