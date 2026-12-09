@@ -35,7 +35,8 @@ class GraphExportMethods(unittest.TestCase):
         )
 
         self.assertIn("function [curves, fig] = motor_curves(opts)", script)
-        self.assertIn("curves(1).data", script)
-        self.assertIn("curves(2).data", script)
+        self.assertIn("curves(1).data = single([ ...", script)
+        self.assertIn("curves(2).data = single([ ...", script)
+        self.assertEqual(script.count("]);"), 2)
         self.assertIn("'Thrust - N'", script)
         self.assertIn("exportgraphics", script)

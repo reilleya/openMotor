@@ -50,7 +50,7 @@ def buildMatlabScript(functionName, title, xLabel, series):
     for index, curve in enumerate(series, start=1):
         lines.extend(
             [
-                "    curves({}).data = [ ...".format(index),
+                "    curves({}).data = single([ ...".format(index),
                 *[
                     "        {}, {}; ...".format(
                         _matlabNumber(xValue),
@@ -58,7 +58,7 @@ def buildMatlabScript(functionName, title, xLabel, series):
                     )
                     for xValue, yValue in zip(curve["x"], curve["y"])
                 ],
-                "    ];",
+                "    ]);",
                 "    curves({}).label = '{}';".format(
                     index, quote(curve["label"])
                 ),
