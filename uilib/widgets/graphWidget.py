@@ -46,6 +46,7 @@ class GraphWidget(FigureCanvas):
                         "x": xData,
                         "y": channel.getData(yUnit),
                         "label": label,
+                        "channel": channelName,
                         "x_unit": xAxisUnit,
                         "y_unit": yUnit,
                     }
@@ -65,6 +66,7 @@ class GraphWidget(FigureCanvas):
                             ),
                             "y": [frame[grain] for frame in yData],
                             "label": label,
+                            "channel": channelName,
                             "x_unit": xAxisUnit,
                             "y_unit": yUnit,
                         }

@@ -21,6 +21,7 @@ class GraphExportMethods(unittest.TestCase):
                     "x": [0, 1],
                     "y": [0, 100],
                     "label": "Thrust - N",
+                    "channel": "force",
                     "x_unit": "s",
                     "y_unit": "N",
                 },
@@ -28,15 +29,47 @@ class GraphExportMethods(unittest.TestCase):
                     "x": [0, 1],
                     "y": [1e6, 2e6],
                     "label": "Chamber Pressure - Pa",
+                    "channel": "pressure",
                     "x_unit": "s",
                     "y_unit": "Pa",
                 },
             ],
         )
 
-        self.assertIn("function [curves, fig] = motor_curves(opts)", script)
+        self.assertIn(
+            "function [curve, fig, curves] = motor_curves(opts)",
+            script,
+        )
         self.assertIn("curves(1).data = single([ ...", script)
         self.assertIn("curves(2).data = single([ ...", script)
         self.assertEqual(script.count("]);"), 2)
+        self.assertIn("curve = curves(1).data;", script)
         self.assertIn("'Thrust - N'", script)
         self.assertIn("exportgraphics", script)
+
+    def test_matlab_export_selects_thrust_as_primary_curve(self):
+        script = buildMatlabScript(
+            "motor_curves",
+            "M1234",
+            "Time - s",
+            [
+                {
+                    "x": [0, 1],
+                    "y": [100, 200],
+                    "label": "Pressure",
+                    "channel": "pressure",
+                    "x_unit": "s",
+                    "y_unit": "Pa",
+                },
+                {
+                    "x": [0, 1],
+                    "y": [0, 10],
+                    "label": "Thrust",
+                    "channel": "force",
+                    "x_unit": "s",
+                    "y_unit": "N",
+                },
+            ],
+        )
+
+        self.assertIn("curve = curves(2).data;", script)

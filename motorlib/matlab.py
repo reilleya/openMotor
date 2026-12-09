@@ -26,19 +26,28 @@ def _matlabNumber(value):
 def buildMatlabScript(functionName, title, xLabel, series):
     """Build a self-contained MATLAB function for displayed graph curves."""
     functionName = matlabFunctionName(functionName)
+    primaryIndex = next(
+        (
+            index
+            for index, curve in enumerate(series, start=1)
+            if curve.get("channel") == "force"
+        ),
+        1,
+    )
 
     def quote(value):
         return str(value).replace("'", "''")
 
     lines = [
-        "function [curves, fig] = {}(opts)".format(functionName),
-        "%{} Return displayed openMotor curves and optionally plot them.".format(
+        "function [curve, fig, curves] = {}(opts)".format(functionName),
+        "%{} Return a primary [x, y] curve and optionally plot all displayed curves.".format(
             functionName.upper()
         ),
-        "%   curves = {}()".format(functionName),
-        "%   [curves, fig] = {}(plot=true, path='curves.png')".format(
+        "%   curve = {}()".format(functionName),
+        "%   [curve, fig, curves] = {}(plot=true, path='curves.png')".format(
             functionName
         ),
+        "%   The primary output is the displayed thrust curve when available.",
         "",
         "    arguments",
         "        opts.plot (1,1) logical = false",
@@ -73,6 +82,8 @@ def buildMatlabScript(functionName, title, xLabel, series):
 
     lines.extend(
         [
+            "",
+            "    curve = curves({}).data;".format(primaryIndex),
             "",
             "    fig = [];",
             "    if opts.plot || ~isempty(opts.path)",
