@@ -1,4 +1,6 @@
 import unittest
+from copy import deepcopy
+
 import motorlib.propellant
 from uilib.defaults import (
     DEFAULT_PROPELLANTS,
@@ -8,6 +10,7 @@ from uilib.defaults import (
     KNSO_WORKBOOK_PROPS,
     KNPSB_PROPS
 )
+from uilib.fileIO import appVersion, doMigration, fileTypes
 
 class TestPropellantMethods(unittest.TestCase):
     def test_proper_propellant_ranges(self):
@@ -170,6 +173,29 @@ class TestPropellantMethods(unittest.TestCase):
         self.assertEqual(KNSO_WORKBOOK_PROPS['density'], 1841)
         self.assertEqual(KNSO_WORKBOOK_PROPS['tabs'][0]['minPressure'], 101000)
         self.assertEqual(KNSO_WORKBOOK_PROPS['tabs'][-1]['n'], 0.0638)
+
+    def test_propellant_migration_adds_new_defaults_without_overwriting(self):
+        editedKndx = deepcopy(KNDX_PROPS)
+        editedKndx['density'] = 1700
+        customPropellant = {
+            'name': 'Custom Propellant',
+            'density': 1600,
+            'tabs': []
+        }
+
+        migratedFile = doMigration({
+            'version': (0, 6, 2),
+            'type': fileTypes.PROPELLANTS,
+            'data': [editedKndx, customPropellant]
+        })
+        migrated = migratedFile['data']
+        migratedByName = {propellant['name']: propellant for propellant in migrated}
+
+        self.assertEqual(migratedFile['version'], appVersion)
+        self.assertEqual(migratedByName[KNDX_PROPS['name']]['density'], 1700)
+        self.assertEqual(migratedByName[customPropellant['name']], customPropellant)
+        defaultNames = {propellant['name'] for propellant in DEFAULT_PROPELLANTS}
+        self.assertEqual(set(migratedByName), defaultNames | {'Custom Propellant'})
 
 if __name__ == '__main__':
     unittest.main()
