@@ -1,6 +1,13 @@
 import unittest
 import motorlib.propellant
-from uilib.defaults import DEFAULT_PROPELLANTS, KNPSB_PROPS
+from uilib.defaults import (
+    DEFAULT_PROPELLANTS,
+    KNDX_PROPS,
+    KNDX_WORKBOOK_PROPS,
+    KNSB_PROPS,
+    KNSO_WORKBOOK_PROPS,
+    KNPSB_PROPS
+)
 
 class TestPropellantMethods(unittest.TestCase):
     def test_proper_propellant_ranges(self):
@@ -144,6 +151,25 @@ class TestPropellantMethods(unittest.TestCase):
             (1.110401265559026e-06, 0.6279, 1.162, 1744.662, 37.27)
         )
         self.assertEqual(testProp.getErrors(), [])
+
+    def test_strand_burner_workbook_variants_are_preserved_separately(self):
+        workbookProps = [KNDX_WORKBOOK_PROPS, KNSO_WORKBOOK_PROPS]
+
+        for props in workbookProps:
+            self.assertIn(props, DEFAULT_PROPELLANTS)
+            self.assertEqual(motorlib.propellant.Propellant(props).getErrors(), [])
+
+        self.assertIn(KNDX_PROPS, DEFAULT_PROPELLANTS)
+        self.assertIn(KNSB_PROPS, DEFAULT_PROPELLANTS)
+        self.assertNotEqual(KNDX_PROPS, KNDX_WORKBOOK_PROPS)
+        self.assertNotEqual(KNSB_PROPS, KNSO_WORKBOOK_PROPS)
+
+        self.assertEqual(KNDX_WORKBOOK_PROPS['density'], 1879)
+        self.assertEqual(KNDX_WORKBOOK_PROPS['tabs'][0]['minPressure'], 100000)
+        self.assertEqual(KNDX_WORKBOOK_PROPS['tabs'][-1]['n'], 0.4417)
+        self.assertEqual(KNSO_WORKBOOK_PROPS['density'], 1841)
+        self.assertEqual(KNSO_WORKBOOK_PROPS['tabs'][0]['minPressure'], 101000)
+        self.assertEqual(KNSO_WORKBOOK_PROPS['tabs'][-1]['n'], 0.0638)
 
 if __name__ == '__main__':
     unittest.main()
