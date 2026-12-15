@@ -1,5 +1,6 @@
 import unittest
 import motorlib.propellant
+from uilib.defaults import DEFAULT_PROPELLANTS, KNPSB_PROPS
 
 class TestPropellantMethods(unittest.TestCase):
     def test_proper_propellant_ranges(self):
@@ -130,6 +131,19 @@ class TestPropellantMethods(unittest.TestCase):
         testProp = motorlib.propellant.Propellant(props)
         self.assertEqual(testProp.getCombustionProperties(6.9e5), (1.467e-05, 0.382, 1.25, 3500, 23.67))
         self.assertEqual(testProp.getCombustionProperties(8e10), (1e-05, 0.3, 1.25, 3500, 23.67))
+
+    def test_knpsb_default_matches_nakka_workbook(self):
+        testProp = motorlib.propellant.Propellant(KNPSB_PROPS)
+
+        self.assertIn(KNPSB_PROPS, DEFAULT_PROPELLANTS)
+        self.assertEqual(testProp.getMinimumValidPressure(), 3500000)
+        self.assertAlmostEqual(testProp.getMaximumValidPressure(), 5183138.827626922)
+        self.assertAlmostEqual(testProp.getBurnRate(3.5e6), 0.014272507277947825)
+        self.assertEqual(
+            testProp.getCombustionProperties(4e6),
+            (1.110401265559026e-06, 0.6279, 1.162, 1744.662, 37.27)
+        )
+        self.assertEqual(testProp.getErrors(), [])
 
 if __name__ == '__main__':
     unittest.main()

@@ -207,6 +207,25 @@ KNSU_PROPS = {
                 }
             ]
 }
+KNPSB_PROPS = {
+            'name': 'Nakka - KNPSB-1.0',
+            # APM-C.2-ST1 used a 0.99 density ratio against the 1923 kg/m^3
+            # theoretical density listed in Nakka's SRM workbook.
+            'density': 1903.77,
+            'tabs': [
+                {
+                    # The fit was derived from the portion of the static-test data
+                    # above 3.5 MPa, up to the measured 5.183 MPa peak pressure.
+                    'minPressure': 3500000,
+                    'maxPressure': 5183138.827626922,
+                    'a': 1.110401265559026e-06,
+                    'n': 0.6279,
+                    't': 1744.662,
+                    'm': 37.27,
+                    'k': 1.162
+                }
+            ]
+}
 BJ_PROPS = {
             'name': 'RCS - Black Jack',
             'density': 2085.95715705,
@@ -404,5 +423,5 @@ SSWL_PROPS = {
 }
 
 
-DEFAULT_PROPELLANTS = [CL_PROPS, OW_PROPS, KNDX_PROPS, KNSB_PROPS, KNSU_PROPS, 
+DEFAULT_PROPELLANTS = [CL_PROPS, OW_PROPS, KNDX_PROPS, KNSB_PROPS, KNSU_PROPS, KNPSB_PROPS,
                        WL_PROPS, BT_PROPS, BJ_PROPS, R_PROPS, BM_PROPS, WN_PROPS, MG_PROPS, C_PROPS, M_PROPS, MD_PROPS, PX_PROPS, ST_PROPS, SWL_PROPS, NBT_PROPS, SSWL_PROPS]
