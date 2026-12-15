@@ -1,11 +1,25 @@
-from PyQt6.QtWidgets import QWidget, QHeaderView, QLabel, QTableWidgetItem
+from PyQt6.QtWidgets import (
+    QFileDialog,
+    QWidget,
+    QHeaderView,
+    QLabel,
+    QMessageBox,
+    QPushButton,
+    QSlider,
+    QTableWidgetItem,
+    QVBoxLayout,
+)
+from PyQt6.QtCore import Qt
+from pathlib import Path
 import numpy as np
 
 import motorlib
+from motorlib.matlab import buildMatlabScript, matlabFunctionName
 from motorlib.simResult import singleValueChannels, multiValueChannels, alertLevelNames, alertTypeNames
 from motorlib.constants import standardGravity
 
 from .grainImageWidget import GrainImageWidget
+from .motorCrossSectionWidget import MotorCrossSectionWidget
 
 from ..views.ResultsWidget_ui import Ui_ResultsWidget
 
@@ -30,9 +44,37 @@ class ResultsWidget(QWidget):
         self.ui.channelSelectorX.checksChanged.connect(self.xSelectionChanged)
         self.ui.channelSelectorY.checksChanged.connect(self.drawGraphs)
         self.ui.grainSelector.checksChanged.connect(self.drawGraphs)
+        self.exportGraphButton = QPushButton("Export Displayed Curves (.m)")
+        graphControlsLayout = self.ui.scrollAreaWidgetContents.layout()
+        graphControlsLayout.insertWidget(
+            graphControlsLayout.count() - 1,
+            self.exportGraphButton,
+        )
+        self.exportGraphButton.setEnabled(False)
+        self.exportGraphButton.clicked.connect(self.exportDisplayedCurves)
 
         self.ui.horizontalSliderTime.valueChanged.connect(self.updateGrainTab)
         self.ui.tableWidgetGrains.setRowHeight(0, 128)
+
+        self.crossSectionTab = QWidget()
+        crossSectionLayout = QVBoxLayout(self.crossSectionTab)
+        self.crossSectionWidget = MotorCrossSectionWidget(
+            self.crossSectionTab
+        )
+        crossSectionLayout.addWidget(self.crossSectionWidget)
+        self.crossSectionSlider = QSlider(Qt.Orientation.Horizontal)
+        crossSectionLayout.addWidget(self.crossSectionSlider)
+        self.crossSectionSlider.valueChanged.connect(
+            self.ui.horizontalSliderTime.setValue
+        )
+        self.ui.horizontalSliderTime.valueChanged.connect(
+            self.crossSectionSlider.setValue
+        )
+        self.ui.tabWidget.insertTab(
+            self.ui.tabWidget.indexOf(self.ui.tabAlerts),
+            self.crossSectionTab,
+            "Longitudinal Section",
+        )
 
         header = self.ui.tableWidgetAlerts.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
@@ -58,6 +100,7 @@ class ResultsWidget(QWidget):
 
     def showData(self, simResult):
         self.simResult = simResult
+        self.exportGraphButton.setEnabled(True)
 
         self.setupGrainChecks(len(simResult.motor.grains), True)
 
@@ -65,6 +108,9 @@ class ResultsWidget(QWidget):
 
         self.cleanupGrainTab()
         self.ui.horizontalSliderTime.setMaximum(len(simResult.channels['time'].getData()) - 1)
+        self.crossSectionSlider.setMaximum(
+            len(simResult.channels['time'].getData()) - 1
+        )
         self.ui.tableWidgetGrains.setColumnCount(len(simResult.motor.grains))
         for _ in range(len(self.grainImageWidgets)):
             del self.grainImageWidgets[-1]
@@ -105,9 +151,61 @@ class ResultsWidget(QWidget):
         grains = self.ui.grainSelector.getSelectedGrains()
         self.ui.widgetGraph.showData(self.simResult, xCheck, yChecks, grains)
 
+    def exportDisplayedCurves(self):
+        if self.simResult is None:
+            return
+        xChannel = self.ui.channelSelectorX.getSelectedChannels()[0]
+        yChannels = self.ui.channelSelectorY.getSelectedChannels()
+        grains = self.ui.grainSelector.getSelectedGrains()
+        xLabel, series = self.ui.widgetGraph.getPlotSeries(
+            self.simResult, xChannel, yChannels, grains
+        )
+        if not series:
+            QMessageBox.warning(
+                self,
+                "Export displayed curves",
+                "Select at least one curve to export.",
+            )
+            return
+
+        defaultName = matlabFunctionName(
+            self.simResult.getDesignation().lower() + "_curves"
+        )
+        path = QFileDialog.getSaveFileName(
+            self,
+            "Export Displayed Curves",
+            defaultName + ".m",
+            "MATLAB Function (*.m)",
+        )[0]
+        if not path:
+            return
+        outputPath = Path(path)
+        functionName = matlabFunctionName(outputPath.stem)
+        outputPath = outputPath.with_name(functionName + ".m")
+        script = buildMatlabScript(
+            functionName,
+            self.simResult.getFullDesignation(),
+            xLabel,
+            series,
+        )
+        try:
+            outputPath.write_text(script, encoding="utf-8")
+        except OSError as error:
+            QMessageBox.critical(
+                self,
+                "Export failed",
+                str(error),
+            )
+
     def updateGrainTab(self):
         if self.simResult is not None:
             index = self.ui.horizontalSliderTime.value()
+            regressions = self.simResult.channels[
+                'regression'
+            ].getPoint(index)
+            self.crossSectionWidget.showData(
+                self.simResult.motor, regressions
+            )
             for gid, grain in enumerate(self.simResult.motor.grains):
                 if self.grainImages[gid] is not None:
                     regDist = self.simResult.channels['regression'].getPoint(index)[gid]
@@ -153,8 +251,10 @@ class ResultsWidget(QWidget):
     def resetPlot(self):
         self.cachedChecks = self.ui.grainSelector.getSelectedGrains()
         self.simResult = None
+        self.exportGraphButton.setEnabled(False)
         self.ui.grainSelector.resetChecks()
         self.ui.widgetGraph.resetPlot()
+        self.crossSectionWidget.resetPlot()
         self.cleanupGrainTab()
 
     def cleanupGrainTab(self):

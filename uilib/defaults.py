@@ -162,6 +162,110 @@ KNSB_PROPS = {
                 }
             ]
 }
+# Exact ideal-property variants from Nakka's SRM_APM-C.2-ST1 workbook.
+# https://www.nakka-rocketry.net/ptburn_files/SRM_APM-C.2-ST1.xls
+KNDX_WORKBOOK_PROPS = {
+            'name': 'Nakka SRM Workbook - KNDX 65/35 (Ideal)',
+            'density': 1879,
+            'tabs': [
+                {
+                    'minPressure': 100000,
+                    'maxPressure': 779135,
+                    'a': 1.7076156858347895e-06,
+                    'n': 0.6193,
+                    't': 1710,
+                    'm': 42.39,
+                    'k': 1.1308
+                },
+                {
+                    'minPressure': 779135,
+                    'maxPressure': 2571835,
+                    'a': 0.00851740089467594,
+                    'n': -0.0087,
+                    't': 1710,
+                    'm': 42.39,
+                    'k': 1.1308
+                },
+                {
+                    'minPressure': 2571835,
+                    'maxPressure': 5929700,
+                    'a': 2.852533333105628e-07,
+                    'n': 0.6882,
+                    't': 1710,
+                    'm': 42.39,
+                    'k': 1.1308
+                },
+                {
+                    'minPressure': 5929700,
+                    'maxPressure': 8501535,
+                    'a': 0.13311718942504505,
+                    'n': -0.1481,
+                    't': 1710,
+                    'm': 42.39,
+                    'k': 1.1308
+                },
+                {
+                    'minPressure': 8501535,
+                    'maxPressure': 11204375,
+                    'a': 1.068551067006067e-05,
+                    'n': 0.4417,
+                    't': 1710,
+                    'm': 42.39,
+                    'k': 1.1308
+                }
+            ]
+}
+KNSO_WORKBOOK_PROPS = {
+            'name': 'Nakka SRM Workbook - KNSO 65/35 (Ideal)',
+            'density': 1841,
+            'tabs': [
+                {
+                    'minPressure': 101000,
+                    'maxPressure': 806715,
+                    'a': 1.9120336792343647e-06,
+                    'n': 0.6247,
+                    't': 1600,
+                    'm': 39.9,
+                    'k': 1.1361
+                },
+                {
+                    'minPressure': 806715,
+                    'maxPressure': 1503110,
+                    'a': 0.6727701154586423,
+                    'n': -0.3142,
+                    't': 1600,
+                    'm': 39.9,
+                    'k': 1.1361
+                },
+                {
+                    'minPressure': 1503110,
+                    'maxPressure': 3792250,
+                    'a': 0.009397005065395023,
+                    'n': -0.013,
+                    't': 1600,
+                    'm': 39.9,
+                    'k': 1.1361
+                },
+                {
+                    'minPressure': 3792250,
+                    'maxPressure': 7032900,
+                    'a': 2.3956184854793427e-06,
+                    'n': 0.5354,
+                    't': 1600,
+                    'm': 39.9,
+                    'k': 1.1361
+                },
+                {
+                    'minPressure': 7032900,
+                    'maxPressure': 10673460,
+                    'a': 0.003998264004313806,
+                    'n': 0.0638,
+                    't': 1600,
+                    'm': 39.9,
+                    'k': 1.1361
+                }
+            ]
+}
 WL_PROPS = {
             'name': 'RCS - White Lightning',
             'density': 1820.230130676801,
@@ -204,6 +308,25 @@ KNSU_PROPS = {
                     't': 1720,
                     'm': 41.98,
                     'k': 1.133
+                }
+            ]
+}
+KNPSB_PROPS = {
+            'name': 'Nakka - KNPSB-1.0',
+            # APM-C.2-ST1 used a 0.99 density ratio against the 1923 kg/m^3
+            # theoretical density listed in Nakka's SRM workbook.
+            'density': 1903.77,
+            'tabs': [
+                {
+                    # The fit was derived from the portion of the static-test data
+                    # above 3.5 MPa, up to the measured 5.183 MPa peak pressure.
+                    'minPressure': 3500000,
+                    'maxPressure': 5183138.827626922,
+                    'a': 1.110401265559026e-06,
+                    'n': 0.6279,
+                    't': 1744.662,
+                    'm': 37.27,
+                    'k': 1.162
                 }
             ]
 }
@@ -404,5 +527,6 @@ SSWL_PROPS = {
 }
 
 
-DEFAULT_PROPELLANTS = [CL_PROPS, OW_PROPS, KNDX_PROPS, KNSB_PROPS, KNSU_PROPS, 
+DEFAULT_PROPELLANTS = [CL_PROPS, OW_PROPS, KNDX_PROPS, KNSB_PROPS,
+                       KNDX_WORKBOOK_PROPS, KNSO_WORKBOOK_PROPS, KNSU_PROPS, KNPSB_PROPS,
                        WL_PROPS, BT_PROPS, BJ_PROPS, R_PROPS, BM_PROPS, WN_PROPS, MG_PROPS, C_PROPS, M_PROPS, MD_PROPS, PX_PROPS, ST_PROPS, SWL_PROPS, NBT_PROPS, SSWL_PROPS]

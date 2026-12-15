@@ -203,6 +203,23 @@ class SimulationResult:
         """Returns the average force the motor produced during its burn."""
         return self.channels["force"].getAverage()
 
+    def getMaxForce(self):
+        """Returns the peak force produced during the simulation."""
+        return self.channels["force"].getMax()
+
+    def getMinForce(self):
+        """Returns the minimum force during active burn, excluding ignition and shutdown points."""
+        forces = self.channels["force"].getData()
+        if not forces:
+            return 0
+        threshold = (
+            self.motor.config.getProperty("burnoutThrustThres")
+            * 0.01
+            * max(forces)
+        )
+        activeForces = [force for force in forces if force > threshold]
+        return min(activeForces) if activeForces else 0
+
     def getDesignation(self):
         """Returns the standard amateur rocketry designation (H128, M1297) for the motor."""
         imp = self.getImpulse()
