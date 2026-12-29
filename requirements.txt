@@ -1,22 +1,32 @@
 cycler==0.11.0
-cython == 3.0.11
+cython == 3.0.11; python_version < "3.14"
+cython >= 3.1.0; python_version >= "3.14"
 decorator==5.1.1
 docopt==0.6.2
 ezdxf==1.4.0
 imageio==2.31.0
-matplotlib==3.7.1
+matplotlib==3.7.1; python_version < "3.14"
+matplotlib>=3.10.7; python_version >= "3.14"
 networkx==3.1
-numpy==1.24.3
-Pillow==9.5.0
+numpy==1.24.3; python_version < "3.14"
+numpy>=2.3.0; python_version >= "3.14"
+Pillow==9.5.0; python_version < "3.14"
+Pillow>=11.3.0; python_version >= "3.14"
 platformdirs==4.2.2
 pyparsing==3.0.9
 pyqt-distutils==0.7.3
-PyQt6==6.7.1
-PyQt6-sip==13.8.0
+PyQt6==6.7.1; python_version < "3.14"
+PyQt6>=6.11.0; python_version >= "3.14"
+PyQt6-sip==13.8.0; python_version < "3.14"
+PyQt6-sip>=13.13.2; python_version >= "3.14"
 python-dateutil==2.8.2
-PyYAML==6.0
-scikit-fmm==2023.4.2
-scikit-image==0.18.3
-scipy==1.10.1
+PyYAML==6.0; python_version < "3.14"
+PyYAML>=6.0.3; python_version >= "3.14"
+scikit-fmm==2023.4.2; python_version < "3.14"
+scikit-fmm>=2025.6.23; python_version >= "3.14"
+scikit-image==0.18.3; python_version < "3.14"
+scikit-image>=0.26.0; python_version >= "3.14"
+scipy==1.10.1; python_version < "3.14"
+scipy>=1.17.0; python_version >= "3.14"
 six==1.16.0
 sphinx==7.0.1

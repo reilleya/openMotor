@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "Cython>=3.0.11", "numpy>=1.24.3", "pyqt-distutils"]
+requires = ["setuptools>=75.3.2", "Cython>=3.1.0", "numpy>=1.24.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,28 +10,33 @@ readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.10"
 dependencies = [
-    "Cython>=3.0.11",
     "docopt>=0.6.2",
     "ezdxf>=1.4.0",
     "imageio>=2.31.0",
-    "matplotlib>=3.7.1",
+    "matplotlib>=3.7.1; python_version < '3.14'",
+    "matplotlib>=3.10.7; python_version >= '3.14'",
     "networkx>=3.1",
-    "numpy>=1.24.3",
-    "Pillow>=9.5.0",
+    "numpy>=1.24.3; python_version < '3.14'",
+    "numpy>=2.3.0; python_version >= '3.14'",
+    "Pillow>=9.5.0; python_version < '3.14'",
+    "Pillow>=11.3.0; python_version >= '3.14'",
     "platformdirs>=4.2.2",
     "PyQt6>=6.7.1",
     "pyqt-distutils>=0.7.3",
     "PyYAML>=6.0",
-    "scikit-fmm>=2023.4.2",
-    "scikit-image>=0.18.3",
-    "scipy>=1.10.1",
-    "ruff>=0.16.6",
-    "setuptools>=84.0.0",
+    "scikit-fmm>=2023.4.2; python_version < '3.14'",
+    "scikit-fmm>=2025.6.23; python_version >= '3.14'",
+    "scikit-image>=0.18.3; python_version < '3.14'",
+    "scikit-image>=0.26.0; python_version >= '3.14'",
+    "scipy>=1.10.1; python_version < '3.14'",
+    "scipy>=1.17.0; python_version >= '3.14'",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "Cython>=3.1.0",
     "ruff",
+    "setuptools>=75.3.2",
     "sphinx>=7.0.1",
 ]
 

@@ -7,3 +7,6 @@ recursive-include resources *
 # include pyuic config
 include pyuic.json
 
+# include Cython sources used to build the mathlib extension from an sdist
+recursive-include mathlib *.pyx
+

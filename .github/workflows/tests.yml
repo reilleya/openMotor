@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10']
+        python-version: ['3.10', '3.14']
 
     steps:
     - uses: actions/checkout@v4
@@ -24,10 +24,11 @@ jobs:
 
     - name: Install dependencies
       run: |
-        uv sync
+        uv sync --extra dev
 
     - name: Build mathlib
       run: |
+        uv build
         uv run python setup.py build_ext --inplace
 
     - name: Lint with ruff

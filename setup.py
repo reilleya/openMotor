@@ -11,12 +11,6 @@ except ImportError:
     build_ui = None  # user won't have pyqt_distutils when deploying
     cmdclass = {}
 
-try:
-    from uilib.fileIO import appVersionStr
-except ImportError:
-    print('App version not available, defaulting to 0.0.0')
-    appVersionStr = '0.0.0'
-
 extensions = [
     Extension(
         "mathlib._find_perimeter_cy",  # Full module path
@@ -28,7 +22,6 @@ extensions = [
 
 setup(
     name='openMotor',
-    version=appVersionStr,
     license='GPLv3',
     ext_modules=cythonize(extensions, 
             nthreads = multiprocessing.cpu_count(), 
@@ -37,6 +30,6 @@ setup(
     packages=find_packages(),
     url='https://github.com/reilleya/openMotor',
     description='An open-source internal ballistics simulator for rocket motor experimenters',
-    long_description=open('README.md').read(),
+    long_description=open('README.md', encoding='utf-8').read(),
     cmdclass=cmdclass
 )

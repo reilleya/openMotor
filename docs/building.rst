@@ -21,6 +21,11 @@ is with pip, inside a virtual environment:
     $ source .venv/bin/activate
     $ pip install -r requirements.txt
 
+Python 3.10 through 3.14 are supported. The requirements file selects
+versions with wheels for the interpreter in use. Python 3.14 may still need a
+C++ compiler when a wheel for ``scikit-fmm`` is not available for the target
+platform.
+
 Windows
 ^^^^^^^
 
